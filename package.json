@@ -1,0 +1,22 @@
+{
+  "name": "keo-co-chia-phe-live",
+  "version": "1.0.0",
+  "description": "Kéo Co Chia Phe Live - TikTok Tug of War, overlay dọc 1080x1920 cho OBS / TikTok LIVE Studio",
+  "type": "module",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0",
+    "msedge-tts": "^2.1.1",
+    "tiktok-live-connector": "^2.6.0",
+    "ws": "^8.23.4"
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kéo Co Chia Phe Live</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="1080" height="1920"></canvas>
+    <div id="danger"></div>
+
+    <!-- Top HUD: tỷ số + hướng dẫn 1 giây -->
+    <header id="hud">
+      <div class="score">
+        <div class="side t1"><span id="name1"></span></div>
+        <div class="nums"><b id="score1">0</b><i id="clock" class="off">–</i><b id="score2">0</b></div>
+        <div class="side t2"><span id="name2"></span></div>
+      </div>
+      <div class="guide">
+        <div class="g t1"><kbd>1</kbd><span>Comment<b>Kéo Team Trên</b></span></div>
+        <div class="g t2"><kbd>2</kbd><span>Comment<b>Kéo Team Dưới</b></span></div>
+        <div class="g gift"><kbd>🎁</kbd><span>Tặng Quà<b>Kéo Cực Mạnh</b></span></div>
+      </div>
+    </header>
+
+    <!-- Bảng phe: tên, tổng lực, số người, quà riêng của phe -->
+    <section class="panel t1" id="panel1"><div class="pname"><span></span></div><div class="plead">👑 Dẫn</div><div class="pforce">💪 <b>0</b></div><div class="pcount"><b>0</b> người</div><div class="pgift"></div></section>
+    <section class="panel t2" id="panel2"><div class="pname"><span></span></div><div class="plead">👑 Dẫn</div><div class="pforce">💪 <b>0</b></div><div class="pcount"><b>0</b> người</div><div class="pgift"></div></section>
+
+    <!-- Chiêu Cuối (quà vừa): mỗi phe một chỗ -->
+    <div class="ult t1" id="ult1"></div>
+    <div class="ult t2" id="ult2"></div>
+
+    <!-- Lật Kèo Thần Thánh (quà lớn) -->
+    <div id="big" class="big"><div class="rays"></div>
+      <div class="big-title">LẬT KÈO<br>THẦN THÁNH</div>
+      <canvas class="big-ava" width="360" height="360"></canvas>
+      <div class="big-name"></div><div class="big-force"></div>
+    </div>
+    <div id="flash"></div>
+
+    <!-- Đếm ngược 10 giây cuối, chữ đầu ván -->
+    <div id="last" class="last"><b></b><b></b></div>
+    <div id="roundCap" class="round-cap"><b></b><small></small></div>
+
+    <!-- Phe chiến thắng + MVP -->
+    <div id="win" class="win">
+      <div class="win-card">
+        <div class="win-label">🏆 PHE CHIẾN THẮNG 🏆</div>
+        <div class="win-team"><span></span></div>
+        <div class="win-why"></div>
+        <div class="mvp"><div class="crown">👑</div><canvas width="260" height="260"></canvas>
+          <div class="mvp-tag">MVP</div><div class="mvp-name"></div><div class="mvp-power"></div></div>
+        <div class="next">Ván mới bắt đầu sau <b>5</b></div>
+      </div>
+    </div>
+    <canvas id="fx" width="1080" height="1920"></canvas>
+    <div id="offline">Đang kết nối lại server game…</div>
+  </div>
+  <aside id="debug" hidden></aside>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

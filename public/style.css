@@ -1,0 +1,135 @@
+/* Phông Baloo 2 (OFL), có đủ dấu tiếng Việt */
+@font-face { font-family: 'Baloo 2'; font-weight: 600; src: url(assets/fonts/baloo-2-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Baloo 2'; font-weight: 600; src: url(assets/fonts/baloo-2-vietnamese-600-normal.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Baloo 2'; font-weight: 800; src: url(assets/fonts/baloo-2-latin-800-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Baloo 2'; font-weight: 800; src: url(assets/fonts/baloo-2-vietnamese-800-normal.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+:root { --c1: #ff2f5e; --c2: #12a8ff; --d1: #8e0f31; --d2: #06508a; --font: 'Baloo 2', 'Segoe UI', 'Segoe UI Emoji', sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #0b0d14; font-family: var(--font); color: #fff; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden; background: #1a2233; }
+#stage > canvas { position: absolute; inset: 0; }
+#fx { pointer-events: none; }
+
+/* ---------------------------------------------------------------- HUD */
+#hud { position: absolute; left: 20px; right: 20px; top: 14px; }
+.score { display: grid; grid-template-columns: 1fr 356px 1fr; height: 104px; }
+.score .side { display: flex; align-items: center; justify-content: center; padding: 0 18px; overflow: hidden; white-space: nowrap; font-weight: 800; font-size: 46px; text-shadow: 0 3px 0 rgba(0, 0, 0, .35); }
+.score .t1 { background: linear-gradient(180deg, var(--c1), var(--d1)); border-radius: 26px 0 0 26px; }
+.score .t2 { background: linear-gradient(180deg, var(--c2), var(--d2)); border-radius: 0 26px 26px 0; }
+.score .side span { display: inline-block; }
+.nums { background: #11141f; border-top: 4px solid #ffd45c; border-bottom: 4px solid #ffd45c; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; font-size: 72px; line-height: 1; color: #ffe08a; }
+.nums b { min-width: 84px; text-align: center; padding-top: 10px; }
+.nums b.long { font-size: 48px; }
+/* Đồng hồ ván: trắng, 30 giây cuối vàng, 10 giây cuối đỏ và đập theo nhịp */
+#clock { width: 164px; height: 78px; display: grid; place-items: center; padding-top: 8px; border-radius: 20px; background: #fff; color: #11141f; font-style: normal; font-size: 64px; font-variant-numeric: tabular-nums; }
+#clock.long { font-size: 52px; }
+#clock.soon { background: #ffcb3d; }
+#clock.hot { background: #f5222d; color: #fff; animation: beat .5s ease-in-out infinite alternate; }
+#clock.off { width: 40px; background: none; color: #fff; font-size: 46px; opacity: .7; }
+@keyframes beat { to { transform: scale(1.15); } }
+.nums b.pop { animation: pop .7s cubic-bezier(.2, 2.2, .4, 1); }
+@keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(1.9); color: #fff; } 100% { transform: scale(1); } }
+
+.guide { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 10px; }
+.guide .g { display: flex; align-items: center; gap: 12px; height: 78px; padding: 0 12px; border-radius: 20px; background: rgba(12, 15, 26, .82); }
+.guide kbd { flex: none; width: 58px; height: 58px; border-radius: 15px; display: grid; place-items: center; font: 800 46px/1 var(--font); padding-top: 6px; background: var(--c1); }
+.guide .t2 kbd { background: var(--c2); }
+.guide .gift kbd { background: #ffc531; font-size: 36px; padding: 0; }
+.guide span { font-weight: 600; font-size: 23px; line-height: 1.05; white-space: nowrap; }
+.guide span b { display: block; font-weight: 800; font-size: 31px; }
+
+/* ---------------------------------------------------------------- bảng phe */
+.panel { position: absolute; left: 20px; right: 20px; height: 70px; display: flex; align-items: center; gap: 14px; padding: 0 10px 0 22px; border-radius: 22px; font-weight: 800; white-space: nowrap; }
+.panel.t1 { top: 214px; background: linear-gradient(90deg, var(--c1), var(--d1)); }
+.panel.t2 { top: 1832px; background: linear-gradient(90deg, var(--c2), var(--d2)); }
+.pname { flex: 1; overflow: hidden; font-size: 38px; text-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
+.pname span { display: inline-block; }
+.plead { padding: 5px 14px 0; border-radius: 13px; background: #ffd45c; color: #4a2500; font-size: 28px; line-height: 40px; visibility: hidden; }
+.panel.lead .plead { visibility: visible; }
+.pforce { font-size: 32px; } .pforce b { font-size: 46px; color: #ffe37a; display: inline-block; min-width: 76px; text-align: right; line-height: 1; }
+.pcount { font-size: 30px; } .pcount b { font-size: 36px; }
+.pgift { height: 52px; padding: 0 16px; border-radius: 15px; background: rgba(0, 0, 0, .38); font-size: 28px; display: flex; align-items: center; }
+
+#danger { position: absolute; inset: 0; opacity: 0; box-shadow: inset 0 0 190px 50px #ff1a1a; }
+
+/* ---------------------------------------------------------------- Chiêu Cuối */
+.ult { position: absolute; left: 50%; width: 760px; margin-left: -380px; height: 330px; opacity: 0; visibility: hidden; }
+.ult.t1 { top: 420px; --c: var(--c1); } .ult.t2 { top: 1290px; --c: var(--c2); }
+.ult.on { visibility: visible; animation: ultIn 3s both; }
+@keyframes ultIn { 0% { opacity: 0; transform: scale(.2) rotate(-14deg); } 9% { opacity: 1; transform: scale(1.16) rotate(3deg); } 14%, 86% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.25); } }
+.ult .fire { position: absolute; left: 0; top: 16px; width: 298px; height: 298px; border-radius: 50%; background: conic-gradient(#ff3d00, #ffd000, #ff6a00, #fff2a0, #ff3d00, #ffb300, #ff3d00); filter: blur(9px); animation: spin .8s linear infinite; }
+.ult canvas { position: absolute; left: 24px; top: 40px; width: 250px; height: 250px; }
+.ult .txt { position: absolute; left: 262px; top: 56px; right: 0; padding: 14px 26px 10px 58px; border-radius: 0 30px 30px 0; background: linear-gradient(90deg, rgba(10, 12, 22, .92), rgba(10, 12, 22, .78)); border: 4px solid #ffcb3d; border-left: 0; z-index: -1; }
+.ult .t { font-weight: 800; font-size: 60px; line-height: 1; color: #ffd84a; text-shadow: 0 4px 0 #a13a00; white-space: nowrap; }
+.ult .n { font-weight: 800; font-size: 42px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ult .f { font-weight: 800; font-size: 60px; line-height: 1; color: #fff; } .ult .f small { font-size: 30px; color: var(--c); filter: brightness(1.5); }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+/* ---------------------------------------------------------------- Lật Kèo */
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+#flash.on { animation: flash .75s ease-out; } #flash.soft { animation: flash .3s ease-out; --o: .45; }
+@keyframes flash { 0% { opacity: var(--o, 1); } 100% { opacity: 0; } }
+.big { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; visibility: hidden; overflow: hidden; }
+.big.on { visibility: visible; animation: bigIn 3.8s both; }
+@keyframes bigIn { 0% { opacity: 0; } 5%, 88% { opacity: 1; } 100% { opacity: 0; } }
+.big::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(20, 6, 40, .35), rgba(8, 4, 20, .86)); }
+.rays { position: absolute; width: 2600px; height: 2600px; left: -760px; top: -340px; background: repeating-conic-gradient(rgba(255, 214, 80, .34) 0 7deg, transparent 7deg 18deg); -webkit-mask: radial-gradient(circle, #000 12%, transparent 60%); mask: radial-gradient(circle, #000 12%, transparent 60%); animation: spin 14s linear infinite; }
+.big > div:not(.rays), .big canvas { position: relative; }
+.big-title { font-weight: 800; font-size: 138px; line-height: .95; text-align: center; color: #ffe25a; -webkit-text-stroke: 5px #7b1500; paint-order: stroke fill; text-shadow: 0 9px 0 #b83200; }
+.big.on .big-title { animation: slam .55s cubic-bezier(.2, 1.7, .4, 1) both; }
+@keyframes slam { 0% { transform: scale(4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.big-ava { width: 380px; height: 380px; margin: 24px 0 8px; }
+.big.on .big-ava { animation: slam .6s .18s cubic-bezier(.2, 1.7, .4, 1) both; }
+.big-name { max-width: 980px; font-weight: 800; font-size: 78px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 5px 0 rgba(0, 0, 0, .5); }
+.big-force { padding: 10px 40px 2px; border-radius: 30px; font-weight: 800; font-size: 74px; line-height: 1.1; background: var(--c); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- đầu ván / thắng */
+/* Hai số ở hai bên để không che nút thắt */
+.last { position: absolute; left: 10px; right: 10px; top: 815px; display: flex; justify-content: space-between; font-weight: 800; font-size: 290px; line-height: 1; color: #fff; -webkit-text-stroke: 24px #b3101f; paint-order: stroke fill; opacity: 0; }
+.last b { width: 350px; text-align: center; letter-spacing: -14px; }
+.last.on { animation: last .9s both; }
+@keyframes last { 0% { opacity: 0; transform: scale(2); } 18% { opacity: .92; transform: scale(1); } 40% { opacity: .8; } 100% { opacity: 0; transform: scale(.7); } }
+.round-cap { position: absolute; left: 0; right: 0; top: 850px; text-align: center; font-weight: 800; font-size: 130px; line-height: 1; color: #fff; -webkit-text-stroke: 12px #1b2236; paint-order: stroke fill; opacity: 0; }
+.round-cap b { display: block; }
+.round-cap small { display: block; margin-top: 14px; font-size: 56px; line-height: 1.15; white-space: pre-line; color: #ffe27a; -webkit-text-stroke-width: 10px; }
+.round-cap.on { animation: cap 1.7s both; }
+@keyframes cap { 0% { opacity: 0; transform: scale(2.6); } 16%, 74% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.7); } }
+.win { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(6, 8, 18, .55); opacity: 0; visibility: hidden; transition: opacity .3s; }
+.win.on { opacity: 1; visibility: visible; }
+.win-card { width: 940px; padding: 40px 34px 30px; border-radius: 52px; text-align: center; background: linear-gradient(180deg, var(--c), var(--d)); border: 8px solid #ffd45c; box-shadow: 0 26px 0 rgba(0, 0, 0, .3); }
+.win.on .win-card { animation: slam .55s cubic-bezier(.2, 1.5, .4, 1) both; }
+.win-label { font-weight: 800; font-size: 66px; line-height: 1.1; color: #ffe79a; white-space: nowrap; }
+.win-team { overflow: hidden; font-weight: 800; font-size: 88px; line-height: 1.2; white-space: nowrap; text-shadow: 0 6px 0 rgba(0, 0, 0, .3); }
+.win-team span { display: inline-block; }
+.win-why { font-weight: 600; font-size: 42px; line-height: 1.2; }
+.mvp { position: relative; margin: 108px auto 0; padding: 0 0 18px; border-radius: 40px; background: rgba(0, 0, 0, .3); }
+.mvp canvas { width: 260px; height: 260px; margin-top: -40px; }
+.crown { position: absolute; left: 0; right: 0; top: -112px; font-size: 100px; line-height: 1; z-index: 1; animation: bob 1s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(-10px) rotate(4deg); } }
+.mvp-tag { width: 170px; margin: -34px auto 0; position: relative; border-radius: 18px; background: #ffcb3d; color: #5b2a00; font-weight: 800; font-size: 46px; line-height: 1.25; }
+.mvp-name { font-weight: 800; font-size: 62px; line-height: 1.3; padding: 0 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mvp-power { font-weight: 600; font-size: 40px; line-height: 1.2; color: #ffe79a; }
+.next { margin-top: 18px; font-weight: 600; font-size: 36px; } .next b { font-weight: 800; font-size: 50px; color: #ffe79a; }
+#offline { position: absolute; left: 0; right: 0; bottom: 120px; text-align: center; font-weight: 600; font-size: 34px; opacity: 0; } #offline.on { opacity: .85; }
+
+/* ---------------------------------------------------------------- bảng điều khiển ?debug=true */
+#debug { position: fixed; right: 0; top: 0; bottom: 0; width: 360px; overflow: auto; padding: 14px; background: #141826; border-left: 1px solid #2a3148; font: 600 14px/1.35 'Segoe UI', sans-serif; }
+#debug[hidden] { display: none; }
+#debug.min { width: 52px; padding: 14px 8px; overflow: hidden; } #debug.min > :not(.top) { display: none; } #debug.min .top b { display: none; }
+#debug .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 16px; }
+#debug h3 { margin: 16px 0 7px; font-size: 13px; color: #93a0c4; font-weight: 600; }
+#debug button, #debug input, #debug select { font: inherit; color: #fff; background: #262d45; border: 1px solid #3a4468; border-radius: 8px; padding: 9px 8px; width: 100%; min-width: 0; }
+#debug button { cursor: pointer; } #debug button:hover { background: #333c5c; } #debug button:active { transform: translateY(1px); }
+#debug button:focus-visible, #debug input:focus-visible, #debug select:focus-visible { outline: 2px solid #ffd45c; outline-offset: 1px; }
+#debug .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 7px; margin-bottom: 7px; }
+#debug .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+#debug .cols > div { display: grid; gap: 7px; align-content: start; }
+#debug .cols p { padding: 6px 8px; border-radius: 8px; text-align: center; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#debug .a p { background: var(--d1); } #debug .b p { background: var(--d2); }
+#debug .a button { border-color: var(--c1); } #debug .b button { border-color: var(--c2); }
+#debug .on { background: #1f6b46; border-color: #35a56f; } #debug .on:hover { background: #267f54; }
+#debug .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+#debug .st { display: grid; grid-template-columns: 12px 86px 1fr; gap: 7px; align-items: baseline; font-size: 13px; margin: 3px 0; }
+#debug .st i { width: 10px; height: 10px; border-radius: 50%; background: #6b7280; } #debug .st i.ok { background: #35c97d; } #debug .st i.bad { background: #ef5350; }
+#debug small, #debug .st span { color: #aab4d0; font-weight: 400; overflow-wrap: anywhere; }
